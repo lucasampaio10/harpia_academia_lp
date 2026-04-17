@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAGUIA FITNESS — Proposta de Site</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080808;
+    --accent: #e8ff00;
+    --accent2: #ff6b00;
+    --text: #f0f0f0;
+    --muted: #555;
+    --muted2: #888;
+    --card: #111;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--accent);
+    color: #000;
+    text-align: center;
+    padding: 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+    background: #080808;
+  }
+  .hero-left {
+    padding: 6rem 4rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(135deg, #080808 0%, #0f0f00 100%);
+  }
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 0;
+    width: 1px; height: 100%;
+    background: linear-gradient(to bottom, transparent, var(--accent) 40%, transparent);
+    opacity: 0.3;
+  }
+  .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 2.5rem;
+  }
+  .logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .logo-sep { width: 1px; height: 24px; background: #333; }
+  .logo-sub { font-size: 0.72rem; color: var(--muted2); letter-spacing: 0.1em; text-transform: uppercase; }
+  
+  .tag {
+    display: inline-block;
+    background: rgba(232,255,0,0.1);
+    border: 1px solid rgba(232,255,0,0.25);
+    color: var(--accent);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    margin-bottom: 1.5rem;
+    width: fit-content;
+  }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 6vw, 6.5rem);
+    line-height: 0.88;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.8rem;
+  }
+  h1 .line2 { color: var(--accent); display: block; }
+  h1 .line3 { color: var(--muted2); font-size: 70%; display: block; margin-top: 0.3rem; }
+  .sub {
+    color: var(--muted2);
+    font-size: 0.95rem;
+    max-width: 400px;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+  .sub strong { color: var(--text); }
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .price-old { text-decoration: line-through; color: var(--muted); font-size: 0.95rem; }
+  .price-new { font-family: 'Bebas Neue', sans-serif; font-size: 3.8rem; color: var(--accent); line-height: 1; }
+  .price-detail { display: flex; flex-direction: column; gap: 0.2rem; }
+  .price-detail span { font-size: 0.72rem; color: var(--muted2); }
+  .price-detail .prazo { color: var(--accent2); font-weight: 600; }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: var(--accent);
+    color: #000;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 1rem 2.2rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    width: fit-content;
+  }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(232,255,0,0.25); }
+  .contact-info {
+    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .contact-info a { color: var(--muted2); text-decoration: none; }
+
+  /* ── HERO RIGHT ── */
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #050505;
+  }
+  .hero-bg-text {
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22vw;
+    color: rgba(232,255,0,0.03);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    pointer-events: none;
+    user-select: none;
+    right: -2rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .preview-card {
+    width: 340px;
+    background: #0f0f0f;
+    border: 1px solid #1e1e1e;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.8);
+    position: relative;
+    z-index: 2;
+  }
+  .pc-header {
+    background: #111;
+    padding: 0.6rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid #1a1a1a;
+  }
+  .pc-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .pc-dot.r { background: #ff5f57; }
+  .pc-dot.y { background: #febc2e; }
+  .pc-dot.g { background: #28c840; }
+  .pc-url {
+    flex: 1;
+    background: #1a1a1a;
+    border-radius: 3px;
+    padding: 0.25rem 0.8rem;
+    font-size: 0.65rem;
+    color: var(--muted);
+    margin-left: 0.4rem;
+  }
+  .pc-nav {
+    background: #090909;
+    padding: 0.8rem 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #151515;
+  }
+  .pc-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; color: var(--accent); letter-spacing: 0.05em; }
+  .pc-menu { display: flex; gap: 0.8rem; }
+  .pc-menu-item { width: 28px; height: 4px; background: #1e1e1e; border-radius: 2px; }
+  .pc-hero-area {
+    padding: 2rem 1.5rem;
+    background: radial-gradient(ellipse at 70% 50%, #1a1a00 0%, #090909 70%);
+    min-height: 220px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pc-hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    line-height: 0.9;
+    margin-bottom: 0.8rem;
+    color: #f0f0f0;
+  }
+  .pc-hero-title span { color: var(--accent); }
+  .pc-hero-sub {
+    width: 75%;
+    height: 6px;
+    background: #222;
+    border-radius: 2px;
+    margin-bottom: 0.4rem;
+  }
+  .pc-hero-sub.w55 { width: 55%; }
+  .pc-hero-btn {
+    margin-top: 1rem;
+    display: inline-block;
+    background: var(--accent);
+    padding: 0.5rem 1rem;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #000;
+    text-transform: uppercase;
+  }
+  .pc-emoji {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 4rem;
+    opacity: 0.3;
+  }
+  .pc-sections {
+    display: flex;
+    border-top: 1px solid #151515;
+  }
+  .pc-section {
+    flex: 1;
+    padding: 0.8rem 1rem;
+    border-right: 1px solid #151515;
+    font-size: 0.58rem;
+    color: var(--muted2);
+    text-align: center;
+  }
+  .pc-section:last-child { border-right: none; }
+  .pc-section strong { display: block; color: var(--accent); font-family: 'Bebas Neue', sans-serif; font-size: 1rem; margin-bottom: 0.2rem; }
+  .pc-footer {
+    background: var(--accent);
+    padding: 0.6rem 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .pc-footer-text { font-size: 0.6rem; font-weight: 700; color: #000; letter-spacing: 0.08em; text-transform: uppercase; }
+  .pc-footer-price { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; color: #000; }
+
+  /* ── SECTION INCLUI ── */
+  .section { padding: 5rem 4rem; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--accent), transparent);
+    opacity: 0.4;
+  }
+  .items-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: #151515;
+  }
+  .item {
+    background: var(--card);
+    padding: 2rem;
+    border-top: 2px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .item:hover { border-top-color: var(--accent); background: #141400; }
+  .item-icon { font-size: 1.4rem; margin-bottom: 0.8rem; }
+  .item p { color: var(--muted2); font-size: 0.88rem; line-height: 1.65; }
+
+  /* ── FOOTER ASSINATURA ── */
+  .assinatura {
+    padding: 2rem 4rem;
+    border-top: 1px solid #151515;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .assinatura-left { font-size: 0.78rem; color: var(--muted); }
+  .assinatura-left strong { color: var(--text); }
+  .assinatura-links { display: flex; gap: 1.5rem; }
+  .assinatura-links a { font-size: 0.72rem; color: var(--muted); text-decoration: none; }
+  .assinatura-links a:hover { color: var(--accent); }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 360px; }
+    .hero-left { padding: 4rem 1.5rem 3rem; }
+    .section { padding: 4rem 1.5rem; }
+    .items-grid { grid-template-columns: 1fr 1fr; }
+    .assinatura { flex-direction: column; gap: 1rem; padding: 2rem 1.5rem; text-align: center; }
+    .assinatura-links { justify-content: center; }
+  }
+  @media (max-width: 560px) {
+    .items-grid { grid-template-columns: 1fr; }
+    .preview-card { width: 90%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">🏋️ Proposta exclusiva — Preparada especialmente para a HAGUIA FITNESS</div>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="logo-badge">
+      <span class="logo-text">HAGUIA FITNESS</span>
+      <span class="logo-sep"></span>
+      <span class="logo-sub">Cidade dos Funcionários · Fortaleza</span>
+    </div>
+    <div class="tag">Proposta de Site · Exclusiva</div>
+    <h1>
+      Seu site.<br>
+      <span class="line2">Sua academia.</span>
+      <span class="line3">No ar em 7 dias.</span>
+    </h1>
+    <p class="sub">
+      Uma landing page profissional, responsiva e integrada ao WhatsApp —
+      <strong>feita para converter quem pesquisa academia no Google</strong> em aluno matriculado.
+    </p>
+    <div class="price-row">
+      <span class="price-old">R$ 1.200</span>
+      <span class="price-new">R$ 800</span>
+      <div class="price-detail">
+        <span>pagamento único</span>
+        <span class="prazo">⏱ 7 dias úteis</span>
+      </div>
+    </div>
+    <a href="https://wa.me/5585996866600" class="cta">Quero conversar →</a>
+    <div class="contact-info">
+      <span>Desenvolvido por <a href="https://portifolio-lucas-rouge.vercel.app" target="_blank">Lucas Sampaio</a></span>
+      <span>·</span>
+      <a href="https://portifolio-lucas-rouge.vercel.app" target="_blank">Ver portfólio</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-bg-text">HF</div>
+    <div class="preview-card">
+      <div class="pc-header">
+        <span class="pc-dot r"></span><span class="pc-dot y"></span><span class="pc-dot g"></span>
+        <div class="pc-url">haguiafitness.com.br</div>
+      </div>
+      <div class="pc-nav">
+        <div class="pc-logo">HAGUIA FITNESS</div>
+        <div class="pc-menu">
+          <div class="pc-menu-item"></div>
+          <div class="pc-menu-item"></div>
+          <div class="pc-menu-item"></div>
+        </div>
+      </div>
+      <div class="pc-hero-area">
+        <div class="pc-hero-title">Treino<br><span>de verdade.</span></div>
+        <div class="pc-hero-sub"></div>
+        <div class="pc-hero-sub w55"></div>
+        <div class="pc-hero-btn">Matricule-se →</div>
+        <div class="pc-emoji">💪</div>
+      </div>
+      <div class="pc-sections">
+        <div class="pc-section"><strong>📋</strong>Planos e preços</div>
+        <div class="pc-section"><strong>🥊</strong>Modalidades</div>
+        <div class="pc-section"><strong>📍</strong>Localização</div>
+      </div>
+      <div class="pc-footer">
+        <span class="pc-footer-text">Pronto em 7 dias</span>
+        <span class="pc-footer-price">R$ 800</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">O que está incluído</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="items-grid">
+    <div class="item"><div class="item-icon">🎨</div><p>Página principal com identidade visual da HAGUIA FITNESS</p></div>
+    <div class="item"><div class="item-icon">💳</div><p>Seção de planos com preços e botão de matrícula online</p></div>
+    <div class="item"><div class="item-icon">🥊</div><p>Grade de modalidades — musculação, muay thai, funcional, dança</p></div>
+    <div class="item"><div class="item-icon">💬</div><p>Formulário de matrícula integrado diretamente ao WhatsApp</p></div>
+    <div class="item"><div class="item-icon">📍</div><p>Mapa do Google Maps e horários de funcionamento em destaque</p></div>
+    <div class="item"><div class="item-icon">📱</div><p>Responsivo — funciona perfeitamente no celular de qualquer aluno</p></div>
+  </div>
+</section>
+
+<div class="assinatura">
+  <div class="assinatura-left">
+    <strong>Lucas Sampaio</strong> · Desenvolvedor Web & Mobile · Cidade dos Funcionários, Fortaleza
+  </div>
+  <div class="assinatura-links">
+    <a href="https://portifolio-lucas-rouge.vercel.app" target="_blank">Portfólio</a>
+    <a href="https://github.com/lucasampaio10" target="_blank">GitHub</a>
+    <a href="https://wa.me/5585981482193" target="_blank">WhatsApp</a>
+  </div>
+</div>
+
+</body>
+</html>
